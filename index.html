@@ -268,7 +268,7 @@ input,textarea{font:16px/1.5 inherit;font-family:inherit;font-size:17px;color:va
 </div></section>
 <style>
 .track{background:#fff;padding:60px 0 100px;position:relative}
-.track form{display:flex;gap:10px;margin-top:22px;max-width:560px}.track form input{text-transform:uppercase;font-size:20px}.track form button{flex:none}
+.track form{display:flex;gap:10px;margin-top:22px;max-width:720px}.track form input{font-size:20px;flex:1}.track form select{flex:0 0 190px;min-height:48px;font-size:18px;padding:8px 10px}.track form button{flex:none}
 .track .lead{margin-top:12px;max-width:40em}
 .tr{margin-top:30px;border:3px solid var(--ink);border-radius:14px;padding:24px 26px;max-width:860px}
 .tr h3{font-size:30px;margin-top:4px}.tr p{margin-top:8px}
@@ -280,12 +280,12 @@ input,textarea{font:16px/1.5 inherit;font-family:inherit;font-size:17px;color:va
 .tr li.on{color:var(--ink)}.tr li.on::after{background:radial-gradient(circle,#ffe9c7 0 5px,#d92b25 5.5px)}
 .tr dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:18px 0 0}.tr dt{color:#6a5a54}.tr dd{margin:0;font-weight:600}
 .tr .btn{margin-top:18px}
-@media(max-width:560px){.track{padding-top:34px}.tr{padding:18px 16px}.tr li{font-size:15px}}
+@media(max-width:560px){.track form{flex-wrap:wrap}.track form select{flex:1 0 100%}.track{padding-top:34px}.tr{padding:18px 16px}.tr li{font-size:15px}}
 </style>
 <section class="track" data-v="track" id="track"><div class="in">
   <h2>배송 조회</h2>
-  <p class="lead">주문번호를 넣으면 지금 어디까지 준비됐는지 보실 수 있습니다. 택배와 화물은 공장에서 발송하면 운송장 번호가 나옵니다.</p>
-  <form id="look"><input id="trackno" aria-label="주문번호" placeholder="KP-0000-0000" maxlength="14" autocomplete="off" autocapitalize="characters"><button>조회하기</button></form>
+  <p class="lead">발송할 때 알려드린 택배사를 고르고 운송장 번호를 넣으면 그 회사의 조회 화면이 열립니다. 대구·경북 직접 배송은 운송장이 없어 조회되지 않습니다.</p>
+  <form id="look"><select id="courier" aria-label="택배사"><option value="">택배사 고르기</option></select><input id="trackno" aria-label="운송장 번호" placeholder="운송장 번호" maxlength="30" autocomplete="off"><button>조회하기</button></form>
   <div id="result" aria-live="polite"></div>
   <p class="rush" style="max-width:860px;margin-top:26px"><b>당일 급배송이 필요하시면 <a href="https://pf.kakao.com/_CknqX/chat" target="_blank" rel="noopener">카카오톡 채널</a>로 말씀해 주세요.</b> 배송요금이 추가될 수 있습니다.</p>
 </div></section>
@@ -521,7 +521,7 @@ input,textarea{font:16px/1.5 inherit;font-family:inherit;font-size:17px;color:va
     t.push('이름: '+$('name').value);if($('person').value)t.push('담당자: '+$('person').value);t.push('연락처: '+$('tel').value);
     t.push('받는 방법: '+$('way').value);if($('way').value!=='직접 수령')t.push('받는 주소: '+$('place').value);
     $('placebox').style.display=$('way').value==='직접 수령'?'none':'';
-    $('waynote').textContent={'택배':'배송비가 따로 붙습니다. 발송하면 배송 조회를 하실 수 있습니다.','화물':'배송비가 따로 붙습니다. 발송하면 배송 조회를 하실 수 있습니다.','직접 배송':($('place').value.trim()&&!/대구|경북|경상북도|구미|칠곡|포항|경주시|경산|안동|김천|영천|영주시|상주시|문경|성주군|고령군|군위|의성군|청도군|예천|봉화|울진|영덕|청송|영양군/.test($('place').value)?'직접 배송은 대구·경북 지역에 해 드립니다. 다른 지역은 가능한지 확인한 뒤 알려드리겠습니다. ':'대구·경북 지역에 해 드리며, 상황에 따라 달라질 수 있습니다. 약 하루 정도면 도착합니다. ')+'위치는 조회되지 않습니다. 당일 급배송은 카카오톡 채널로 말씀해 주세요. 배송요금이 추가될 수 있습니다.','직접 수령':'경북 칠곡 공장에서 평일 09:00~19:00에 받아 가세요.'}[$('way').value];
+    $('waynote').textContent={'택배':'배송비가 따로 붙습니다. 발송하면 알려드리는 운송장 번호로 배송 조회를 하실 수 있습니다.','화물':'배송비가 따로 붙습니다. 발송하면 알려드리는 운송장 번호로 배송 조회를 하실 수 있습니다.','직접 배송':($('place').value.trim()&&!/대구|경북|경상북도|구미|칠곡|포항|경주시|경산|안동|김천|영천|영주시|상주시|문경|성주군|고령군|군위|의성군|청도군|예천|봉화|울진|영덕|청송|영양군/.test($('place').value)?'직접 배송은 대구·경북 지역에 해 드립니다. 다른 지역은 가능한지 확인한 뒤 알려드리겠습니다. ':'대구·경북 지역에 해 드리며, 상황에 따라 달라질 수 있습니다. 약 하루 정도면 도착합니다. ')+'위치는 조회되지 않습니다. 당일 급배송은 카카오톡 채널로 말씀해 주세요. 배송요금이 추가될 수 있습니다.','직접 수령':'경북 칠곡 공장에서 평일 09:00~19:00에 받아 가세요.'}[$('way').value];
     if($('note').value)t.push('요청사항: '+$('note').value);
     $('out').textContent=t.join('\n');
     $('cart').textContent=kinds?'주문서 '+kinds+'종':'주문서';
@@ -743,7 +743,32 @@ input,textarea{font:16px/1.5 inherit;font-family:inherit;font-size:17px;color:va
       R.appendChild(el('p','','찾는 중입니다.'));
       call('/api/track/'+no).then(show,function(e){R.textContent='';R.appendChild(el('p','rush',e.told?e.message:'지금은 조회할 수 없습니다. 카카오톡 채널로 물어봐 주세요.'));});
     }
-    $('look').addEventListener('submit',function(e){e.preventDefault();look($('trackno').value);});
+    /* 운송장 번호 조회: 택배사 조회 화면을 번호가 들어간 주소로 엽니다. 보여 줄 택배사는 settings.js 의 COURIERS 에서 고릅니다 */
+    var TRACE={
+      'CJ대한통운':'https://trace.cjlogistics.com/next/tracking.html?wblNo=#',
+      '한진택배':'https://www.hanjin.com/kor/CMS/DeliveryMgr/WaybillResult.do?mCode=MN038&schLang=KR&wblnum=#',
+      '롯데택배':'https://www.lotteglogis.com/home/reservation/tracking/linkView?InvNo=#',
+      '로젠택배':'https://www.ilogen.com/web/personal/trace/#',
+      '우체국택배':'https://service.epost.go.kr/trace.RetrieveDomRigiTraceList.comm?sid1=#',
+      '경동택배':'https://kdexp.com/service/delivery/etc/delivery.do?barcode=#',
+      '대신택배':'https://www.ds3211.co.kr/freight/internalFreightSearch.ht?billno=#'
+    };
+    var C=$('courier'),names=(KP.COURIERS||[]).filter(function(n){return TRACE.hasOwnProperty(n);});
+    if(!names.length)names=Object.keys(TRACE);
+    names.forEach(function(n){var o=el('option','',n);o.value=n;C.appendChild(o);});
+    if(names.length===1)C.value=names[0];
+    function trace(v){
+      var R=$('result'),c=C.value,no=v.replace(/[^0-9]/g,'');R.textContent='';
+      function stop(t,f){R.appendChild(el('p','rush',t));f.focus();}
+      if(/[^0-9\s-]/.test(v)||no.length<9||no.length>16)return stop('운송장 번호를 다시 확인해 주세요. 숫자만 있는 번호입니다.',$('trackno'));
+      if(!c)return stop('택배사를 골라 주세요.',C);
+      var b=el('div','tr'),a=el('a','btn',c+' 조회 화면 열기');
+      a.href=TRACE[c].replace('#',no);a.target='_blank';a.rel='noopener';
+      b.appendChild(el('p','no jua',no));b.appendChild(el('h3','',c+'에서 조회합니다'));
+      b.appendChild(el('p','','새 창이 열리지 않았다면 아래 단추를 눌러 주세요. 방금 발송한 물건은 조회되기까지 시간이 걸릴 수 있습니다.'));
+      b.appendChild(a);R.appendChild(b);a.click();
+    }
+    $('look').addEventListener('submit',function(e){e.preventDefault();var v=$('trackno').value.trim();if(URL0&&/^KP/i.test(v))look(v);else trace(v);});
     function fromHash(){var h=location.hash.slice(1);if(/^track-/.test(h))look(h.slice(6));}
     window.addEventListener('hashchange',fromHash);fromHash();
   })();
