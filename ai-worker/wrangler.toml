@@ -1,0 +1,22 @@
+# 코리아팩킹 홈페이지 AI 상담 서버 (Cloudflare Worker)
+# API 키는 여기에 적지 마세요. Cloudflare 화면에서 비밀(Secret) ANTHROPIC_API_KEY 로만 넣습니다.
+name = "koreapacking-ai"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# 한국 손님의 접속이 홍콩 서버로 가면 Claude API 가 지원 지역이 아니라고 거절할 수 있어 도쿄 근처에서 실행합니다.
+[placement]
+region = "aws:ap-northeast-1"
+
+# 한 사람이 1분에 8번까지
+[[ratelimits]]
+name = "PER_IP"
+namespace_id = "1001"
+simple = { limit = 8, period = 60 }
+
+# 모두 합쳐 1분에 60번까지
+[[ratelimits]]
+name = "TOTAL"
+namespace_id = "1002"
+simple = { limit = 60, period = 60 }
